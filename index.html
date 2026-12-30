@@ -8,9 +8,10 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_SA">
 <meta property="og:title" content="خطة الفصل الثاني، حلقات تاج الوقار">
-<meta property="og:description" content="الفعاليات والإجازات من 17 يناير إلى 7 مايو 2027. اضغط على أي يوم لترى تفاصيله.">
+<meta property="og:description" content="الفعاليات والإجازات من 17 يناير إلى 28 مايو 2027. اضغط على أي يوم لترى تفاصيله.">
 <meta property="og:url" content="https://omarsokk.github.io/taj-plan/">
 <meta property="og:image" content="https://omarsokk.github.io/taj-plan/icon-512.png">
+<meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#1a433b">
 <meta name="apple-mobile-web-app-title" content="خطة الفصل">
 <link rel="icon" href="icon-192.png">
@@ -19,13 +20,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@400;500;600;700&display=swap">
 <style>
-:root{color-scheme:light dark;
---bg:light-dark(#fff,#0c1a17);--ink:light-dark(#1b2c27,#e9f1ee);--soft:light-dark(#586762,#a3b5af);
---line:light-dark(#dbe4e0,#24403a);--off:light-dark(#f4f7f5,#0e1f1b);
---green:light-dark(#1a433b,#2f7a69);--tint:light-dark(#d8e9e2,#1d4338);--tintink:light-dark(#1a433b,#c9e6dc);
---hol:light-dark(#fbe3d6,#4a2a1c);--holink:light-dark(#86391a,#ffc9ae);
---exam:light-dark(#dfe7e3,#22362f);--gold:#c8a83e;--goldink:light-dark(#7d6210,#e6cb74);--panel:light-dark(#fff,#132a24)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:only light;
+--bg:#fff;--ink:#1b2c27;--soft:#586762;
+--line:#dbe4e0;--off:#f4f7f5;
+--green:#1a433b;--tint:#d8e9e2;--tintink:#1a433b;
+--hol:#fbe3d6;--holink:#86391a;
+--exam:#dfe7e3;--gold:#c8a83e;--goldink:#7d6210;--panel:#fff}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.75 "Readex Pro",Tahoma,sans-serif;overflow-x:clip}
@@ -102,7 +102,7 @@ main{display:grid;gap:24px;padding-block:16px 40px}
 }
 
 /* بعد نهاية الحلقات: أسابيع مطفية للعلم فقط */
-.rest{--bg:var(--off);--hol:light-dark(#f4e8e0,#2b211b);--holink:light-dark(#7d5c4b,#c0a294);margin-top:28px;background:var(--off);box-shadow:0 0 0 8px var(--off);border-radius:10px;color:var(--soft)}
+.rest{--bg:var(--off);--hol:#f4e8e0;--holink:#7d5c4b;margin-top:28px;background:var(--off);box-shadow:0 0 0 8px var(--off);border-radius:10px;color:var(--soft)}
 .rest h2{font-weight:600;font-size:18px;line-height:1.7;padding:8px 6px 0}.rest h2+p{font-size:14px;padding:0 6px 6px}
 .rest .week:last-child{border:0}
 .rest .n,.rest .wl b,.rest .e{font-weight:400;color:var(--soft)}.rest .hol .n{color:var(--holink)}
@@ -146,7 +146,7 @@ header .wrap{grid-template-columns:minmax(0,1fr) minmax(0,440px);align-items:cen
   <div class="wrap">
     <div>
       <h1>خطة الفصل الثاني</h1>
-      <p>من الأحد 17 يناير إلى الجمعة 7 مايو 2027. اضغط على أي يوم لترى تفاصيله.</p>
+      <p>من الأحد 17 يناير إلى الجمعة 28 مايو 2027. اضغط على أي يوم لترى تفاصيله.</p>
     </div>
     <button id="next" type="button"></button>
     <nav id="jump" aria-label="الفعاليات"></nav>
@@ -179,13 +179,13 @@ header .wrap{grid-template-columns:minmax(0,1fr) minmax(0,440px);align-items:cen
 {
 // ===== بيانات الخطة: أي تعديل على المواعيد يكون هنا فقط =====
 const START = '2027-01-17', WEEKS = 23;
-const REST = '2027-05-09'; // من هنا الأسابيع مطفية: الحلقات متوقفة
+const REST = '2027-05-30'; // من هنا الأسابيع مطفية: الحلقات متوقفة
 
 const HOLIDAYS = [
   {from:'2027-02-19', to:'2027-02-22', name:'إجازة يوم التأسيس', back:'2027-02-23'},
   {from:'2027-02-26', to:'2027-03-13', name:'إجازة عيد الفطر', back:'2027-03-14'},
   {from:'2027-04-09', to:'2027-04-11', name:'إجازة مطولة', back:'2027-04-12', more:'الأحد 11 أبريل إجازة إضافية لمدارس الرياض، فتتصل بالجمعة والسبت.'},
-  {from:'2027-05-07', to:'2027-05-22', name:'إجازة عيد الأضحى', back:'2027-05-23', more:'الحلقات متوقفة بعدها حتى نهاية العام الدراسي بسبب الاختبارات.'},
+  {from:'2027-05-07', to:'2027-05-22', name:'إجازة عيد الأضحى', back:'2027-05-23'},
   // kind:'exam' ليست إجازة، لكنها تُرسم شريطًا مثلها
   {from:'2027-06-20', to:'2027-06-23', kind:'exam', name:'الاختبارات النهائية', more:'موعد متوقع، يتأكد من المدرسة أو وزارة التعليم.'},
 ];
@@ -222,9 +222,8 @@ const EVENTS = [
   {d:'2027-03-29', type:'ev', cell:'تراتيل|نصف نهائي', name:'تراتيل: نصف النهائي', rows:[['يشارك','10 طلاب'],['يتأهل','5 طلاب للنهائي، وتُعلن أسماؤهم'],...TARATIL.slice(1)]},
   {d:'2027-04-07', type:'ev', cell:'تراتيل|النهائي', name:'تراتيل: النهائي', rows:[['الوقت','المساء'],['يشارك','5 طلاب، بمقطع جديد'],['الحضور','أولياء الأمور، وضيف في لجنة التحكيم'],['التكريم','تكريم الخمسة، وإعلان الأول والثاني والثالث'],['النقاط','10 نقاط إضافية لكل من وصل إلى النهائي'],['دعوة الأهالي','قبلها بأسبوع، الأربعاء 31 مارس']]},
   {d:'2027-04-21', type:'ev', cell:'اليوم المفتوح', name:'اليوم المفتوح', jump:'اليوم المفتوح', rows:[['البرنامج','التفاصيل عند إدارة الحلقات']]},
-  {d:'2027-05-06', type:'step', cell:'آخر يوم|حلقات', name:'آخر يوم في الحلقات', rows:[['الحفل الختامي','اليوم التالي، الجمعة 7 مايو']]},
-  {d:'2027-05-07', type:'ev', cell:'الحفل الختامي', name:'الحفل الختامي', jump:'الحفل الختامي', rows:[['اليوم','بعد آخر يوم في الحلقات']]},
-  {d:'2027-05-23', type:'school', cell:'عودة|المدارس', line:'عودة المدارس', name:'عودة المدارس بعد إجازة الأضحى', rows:[['المدارس','الدراسة مستمرة حتى الخميس 24 يونيو'],['الحلقات','متوقفة حتى نهاية العام الدراسي']]},
+  {d:'2027-05-27', type:'step', cell:'آخر يوم|حلقات', name:'آخر يوم في الحلقات', rows:[['الحفل الختامي','اليوم التالي، الجمعة 28 مايو']]},
+  {d:'2027-05-28', type:'ev', cell:'الحفل الختامي', name:'الحفل الختامي', jump:'الحفل الختامي', rows:[['اليوم','بعد آخر يوم في الحلقات']]},
   {d:'2027-06-24', type:'school', cell:'نهاية|العام الدراسي', name:'نهاية العام الدراسي', rows:[['اليوم','آخر يوم دراسة'],['بعده','الإجازة الصيفية']]},
 ];
 // ===== نهاية البيانات =====
