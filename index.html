@@ -55,7 +55,7 @@ main{display:grid;gap:24px;padding-block:16px 40px}
 #key{display:flex;flex-wrap:wrap;gap:6px clamp(12px,5vw,20px);font-size:14px;color:var(--soft);padding-bottom:8px}
 #key li{display:flex;align-items:center;gap:8px}
 #key i{width:14px;height:14px;border-radius:50%}
-.k1{background:var(--green)}.k2{background:var(--tint)}.k3{background:var(--hol)}
+.k1{background:var(--green)}.k3{background:var(--hol)}
 
 /* التقويم، بلا إطارات، والكلام لا يتداخل في أي عرض:
    الضيق: الأرقام، وتحتها سطر كامل لكل فعالية وإجازة. الواسع: اسم الفعالية تحت يومها داخل عموده.
@@ -79,7 +79,6 @@ main{display:grid;gap:24px;padding-block:16px 40px}
 .hol.a::before{inset-inline-start:calc(50% - var(--c)/2);border-start-start-radius:var(--c);border-end-start-radius:var(--c)}
 .hol.z::before{inset-inline-end:calc(50% - var(--c)/2);border-start-end-radius:var(--c);border-end-end-radius:var(--c)}
 .hol .n,.h{color:var(--holink)}
-.step .n{background:var(--tint);color:var(--tintink);font-weight:500}
 .ev .n{background:var(--green);color:#fff;font-weight:600}
 .ev .e,.list .ev{color:var(--tintink);font-weight:600}
 .list{grid-column:1/-1;margin-bottom:-6px;font-size:clamp(14px,4.1vw,15px);line-height:1.6}
@@ -105,7 +104,7 @@ main{display:grid;gap:24px;padding-block:16px 40px}
 .rest{--bg:var(--off);--hol:#f4e8e0;--holink:#7d5c4b;margin-top:28px;background:var(--off);box-shadow:0 0 0 8px var(--off);border-radius:10px;color:var(--soft)}
 .rest h2{font-weight:600;font-size:18px;line-height:1.7;padding:8px 6px 0}.rest h2+p{font-size:14px;padding:0 6px 6px}
 .rest .week:last-child{border:0}
-.rest :where(.day:not(.ev,.step)) .n,.rest .wl b,.rest .school .e{font-weight:400;color:var(--soft)}.rest .hol .n{color:var(--holink)}
+.rest :where(.day:not(.ev)) .n,.rest .wl b,.rest .school .e{font-weight:400;color:var(--soft)}.rest .hol .n{color:var(--holink)}
 .rest .exam::before{background:var(--exam)}.rest .exam .n,.rest .x{color:var(--soft)}
 .rest .school .n{box-shadow:inset 0 0 0 1.5px var(--soft)}.rest .list .school,.rest .school .e{font-weight:500}
 
@@ -161,14 +160,11 @@ dialog form{display:grid;gap:18px;padding:0 clamp(14px,5vw,22px) 22px}
 dialog .top{position:sticky;top:0;z-index:1;background:#fff;display:flex;align-items:center;gap:8px;padding-block:14px 10px;border-bottom:1px solid var(--line)}
 dialog h2{flex:1;font-weight:600;font-size:18px;line-height:1.6}
 dialog .btn{padding-inline:14px}
-label,legend{display:block;font-weight:500;padding:0;margin-bottom:6px}
+label{display:block;font-weight:500;padding:0;margin-bottom:6px}
 input:not([type=radio]),textarea{width:100%;min-height:48px;border:1.5px solid #9fb3ac;border-radius:12px;padding:10px 12px;font:inherit;color:inherit;background:#fff}
 textarea{min-height:150px;resize:vertical;display:block}
 input:focus,textarea:focus{outline:3px solid var(--gold);outline-offset:0}
 .hint{color:var(--soft);font-size:14px;margin-top:6px}.err{color:#9b2c12;font-weight:500}.err:empty{display:none}
-fieldset{border:0;margin:0;padding:0}.pick{display:flex;flex-wrap:wrap;gap:8px}
-.pick label{margin:0;display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px;border-radius:12px;background:var(--off);font-weight:400;cursor:pointer}
-.pick input{width:18px;height:18px;margin:0;accent-color:var(--green)}
 #del{color:#9b2c12;background:#fbe9e2}#code{direction:ltr;text-align:center;font-size:20px}
 @media(max-width:640px){dialog{width:100%;max-width:none;height:100dvh;max-height:none;border-radius:0}#ask{height:auto;margin:0 0 auto;border-radius:0 0 20px 20px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
@@ -190,7 +186,6 @@ fieldset{border:0;margin:0;padding:0}.pick{display:flex;flex-wrap:wrap;gap:8px}
   <section id="grid" aria-label="التقويم">
     <ul id="key">
       <li><i class="k1"></i>فعالية</li>
-      <li><i class="k2"></i>موعد تجهيز</li>
       <li><i class="k3"></i>إجازة</li>
     </ul>
     <div class="days" aria-hidden="true"><div class="wl"></div><div data-s="أحد"><span>الأحد</span></div><div data-s="اثنين"><span>الاثنين</span></div><div data-s="ثلاثاء"><span>الثلاثاء</span></div><div data-s="أربعاء"><span>الأربعاء</span></div><div data-s="خميس"><span>الخميس</span></div><div class="we" data-s="جمعة"><span>الجمعة</span></div><div class="we" data-s="سبت"><span>السبت</span></div></div>
@@ -224,8 +219,6 @@ fieldset{border:0;margin:0;padding:0}.pick{display:flex;flex-wrap:wrap;gap:8px}
   <p class="err" id="formErr" role="alert"></p>
   <div><label for="fName">اسم الفعالية</label><input id="fName" maxlength="60" autocomplete="off"></div>
   <div><label for="fDay">اليوم</label><input id="fDay" type="date"><p class="hint" id="fDayText"></p></div>
-  <fieldset><legend>النوع</legend><div class="pick">
-    <label><input type="radio" name="type" value="ev">فعالية</label><label><input type="radio" name="type" value="step">موعد تجهيز</label><label id="schoolPick"><input type="radio" name="type" value="school">موعد مدرسي</label></div></fieldset>
   <div><label for="fRows">التفاصيل</label><textarea id="fRows" maxlength="4000"></textarea><p class="hint">كل معلومة في سطر، مثل: «الوقت: بعد العصر».</p></div>
   <div><label for="fNote">تنبيه (اختياري)</label><input id="fNote" maxlength="300" autocomplete="off"></div>
   <button class="btn" id="del" type="button">حذف الفعالية</button>
@@ -256,21 +249,16 @@ const TARATIL = [
   ['قاعدة', 'المعلم لا يحكّم على طالب من حلقته'],
 ];
 
-// type: ev فعالية، step موعد تجهيز، school موعد مدرسي للعلم
+// type: ev فعالية، school موعد مدرسي للعلم
 // cell: الكلام تحت اليوم في الشاشة الواسعة، والعلامة | تنقل لسطر جديد
 // line: سطر الفعالية في الشاشة الضيقة، وإن لم يُكتب يظهر name
 // هذه الخطة الأصلية. بعد أول حفظ من وضع التعديل تُقرأ الخطة من الخادم
 const FIRST_PLAN = [
-  {d:'2027-01-17', type:'step', cell:'بداية الفصل', name:'بداية الفصل الثاني', rows:[['اليوم','أول يوم في الحلقات بعد إجازة منتصف العام']]},
-  {d:'2027-01-24', type:'step', cell:'إعلان الأسماء', line:'إعلان أسماء بيوت الشباب', name:'إعلان أسماء زيارة بيوت الشباب', rows:[['العدد','5 طلاب من كل حلقة'],['الزيارة','السبت 30 يناير']]},
   {d:'2027-01-30', type:'ev', cell:'بيوت الشباب', name:'زيارة بيوت الشباب', jump:'بيوت الشباب', rows:[
     ['المشاركون','طلاب مختارون، 5 من كل حلقة'],['البرنامج','دوري بين الحلقات، وبعده لعب حر'],['إعلان الأسماء','الأحد 24 يناير']],
     note:'تأكيد حجز المجموعة مع بيوت الشباب قبل 17 يناير.'},
-  {d:'2027-01-31', type:'step', cell:'تسجيل تراتيل', name:'فتح التسجيل في تراتيل', rows:[['آخر موعد','الخميس 25 فبراير'],...TARATIL]},
   {d:'2027-02-19', type:'ev', cell:'الاستراحة', name:'الاستراحة', jump:'الاستراحة', rows:[
     ['التحرك','العصر'],['الوصول','قبل المغرب'],['الرجوع','الساعة 12 ليلًا']]},
-  {d:'2027-02-25', type:'step', cell:'آخر التسجيل', line:'آخر يوم لتسجيل تراتيل', name:'آخر يوم للتسجيل في تراتيل', rows:[['التصفيات','الاثنين 22 مارس، والأربعاء 24 مارس']]},
-  {d:'2027-03-14', type:'step', cell:'إعلان الأسماء', line:'إعلان أسماء حديقة الحيوان', name:'إعلان أسماء زيارة حديقة الحيوان', rows:[['الاختيار','الأعلى حضورًا ونقاطًا في كل حلقة، حسب التطبيق'],['العدد','5 طلاب من كل حلقة'],['الزيارة','السبت 20 مارس']]},
   {d:'2027-03-20', type:'ev', cell:'حديقة الحيوان', name:'زيارة حديقة الحيوان', jump:'حديقة الحيوان', rows:[
     ['الوقت','التجمع 8:30 صباحًا، والرجوع قبل الظهر'],['المشاركون','5 من كل حلقة، الأعلى حضورًا ونقاطًا'],['المواصلات','باص أو سيارات حسب العدد'],['الرسوم','على الطالب: التذكرة 15 ريالًا حتى 14 سنة، و25 للأكبر، ومعها المواصلات'],['إعلان الأسماء','الأحد 14 مارس']],
     note:'الموعد مبدئي: لم يتأكد بعد أن الحديقة مفتوحة في مارس.'},
@@ -279,7 +267,6 @@ const FIRST_PLAN = [
   {d:'2027-03-29', type:'ev', cell:'تراتيل|نصف نهائي', name:'تراتيل: نصف النهائي', rows:[['يشارك','10 طلاب'],['يتأهل','5 طلاب للنهائي، وتُعلن أسماؤهم'],...TARATIL.slice(1)]},
   {d:'2027-04-07', type:'ev', cell:'تراتيل|النهائي', name:'تراتيل: النهائي', rows:[['الوقت','المساء'],['يشارك','5 طلاب، بمقطع جديد'],['الحضور','أولياء الأمور، وضيف في لجنة التحكيم'],['التكريم','تكريم الخمسة، وإعلان الأول والثاني والثالث'],['النقاط','10 نقاط إضافية لكل من وصل إلى النهائي'],['دعوة الأهالي','قبل النهائي بأسبوع']]},
   {d:'2027-04-21', type:'ev', cell:'اليوم المفتوح', name:'اليوم المفتوح', jump:'اليوم المفتوح', rows:[['البرنامج','التفاصيل عند إدارة الحلقات']]},
-  {d:'2027-05-27', type:'step', cell:'آخر يوم|حلقات', name:'آخر يوم في الحلقات', rows:[['الحفل الختامي','اليوم التالي، الجمعة 28 مايو']]},
   {d:'2027-05-28', type:'ev', cell:'الحفل الختامي', name:'الحفل الختامي', jump:'الحفل الختامي', rows:[['اليوم','بعد آخر يوم في الحلقات']]},
   {d:'2027-06-24', type:'school', cell:'نهاية|العام الدراسي', name:'نهاية العام الدراسي', rows:[['اليوم','آخر يوم دراسة'],['بعده','الإجازة الصيفية']]},
 ];
@@ -302,7 +289,7 @@ const between = (a,b) => Math.round((utc(b)-utc(a))/864e5);
 const now = new Date();
 const today = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
 const END = add(START, WEEKS*7-1);
-const RANK = {ev:0, step:1, school:2};
+const RANK = {ev:0, school:1};
 const eventsOn = s => EVENTS.filter(e => e.d === s).sort((a,b) => RANK[a.type]-RANK[b.type]);
 const holidayOn = s => HOLIDAYS.find(h => s >= h.from && s <= h.to);
 const inRamadan = s => s >= RAMADAN[0] && s <= RAMADAN[1];
@@ -419,7 +406,7 @@ let version = null, code = keep.get('code'), busySaving = false, toastTimer = 0,
 const show = plan => {
   const old = JSON.stringify(EVENTS);
   EVENTS = plan.events || FIRST_PLAN; version = plan.version;
-  keep.set('copy', plan);
+  keep.set('copy2', plan);
   if (JSON.stringify(EVENTS) !== old) { draw(); render(cur); }
 };
 const load = async () => {
@@ -490,7 +477,6 @@ const moveTo = async s => {
 };
 
 let formId = null, sure = false;
-const typeInputs = () => [...document.querySelectorAll('[name=type]')];
 const dayText = () => { const s = $('fDay').value; $('fDayText').textContent = s>=START && s<=END ? `${full(s)}، الأسبوع ${weekOf(s)}${hint(s)}` : `اختر يومًا من ${short(START)} إلى ${short(END)}`; };
 const openForm = (e, day) => {
   formId = e ? e.id : null; sure = false;
@@ -499,8 +485,6 @@ const openForm = (e, day) => {
   $('fName').value = e ? e.name : ''; $('fNote').value = e && e.note || '';
   $('fDay').min = START; $('fDay').max = END; $('fDay').value = day; dayText();
   $('fRows').value = e ? e.rows.map(([a,b]) => a ? `${a}: ${b}` : b).join('\n') : '';
-  $('schoolPick').hidden = !e || e.type!=='school';
-  typeInputs().forEach(i => { i.checked = i.value===(e ? e.type : 'ev'); });
   $('del').hidden = !e; $('del').textContent = 'حذف الفعالية';
   $('form').showModal(); $('form').scrollTop = 0;
   if (!e) $('fName').focus();
@@ -512,11 +496,11 @@ const lock = on => { ['save','del','askGo'].forEach(i => { $(i).disabled = on; }
 $('evForm').addEventListener('submit', async ev => {
   ev.preventDefault();
   if (busySaving) return;
-  const name = $('fName').value.trim().replace(/\s+/g,' '), d = $('fDay').value, type = typeInputs().find(i => i.checked).value, rows = readRows($('fRows').value), note = $('fNote').value.trim();
+  const name = $('fName').value.trim().replace(/\s+/g,' '), d = $('fDay').value, rows = readRows($('fRows').value), note = $('fNote').value.trim();
   const bad = !name ? 'اكتب اسم الفعالية.' : !(d>=START && d<=END) ? $('fDayText').textContent + '.' : rows.length>30 ? 'التفاصيل أكثر من 30 سطرًا.' : rows.some(r => r[1].length>400) ? 'في التفاصيل سطر طويل جدًا، قسّمه.' : '';
   $('formErr').textContent = bad;
   if (bad) { $('form').scrollTop = 0; return; }
-  const old = EVENTS.find(e => e.id===formId);
+  const old = EVENTS.find(e => e.id===formId), type = old ? old.type : 'ev';
   if (formId && !old) { $('formErr').textContent = 'هذه الفعالية حُذفت من جهاز ثانٍ.'; return; }
   const e = {...(old || {id:'n'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}), d, type, name, rows, note};
   if (!note) delete e.note;
@@ -593,7 +577,7 @@ document.addEventListener('keydown', ev => {
   if (moving) { moving = null; bar(); } else close();
 });
 
-const copy = keep.get('copy');
+const copy = keep.get('copy2');
 if (copy && Array.isArray(copy.events)) EVENTS = copy.events;
 draw();
 render(soon ? soon.d : START);
